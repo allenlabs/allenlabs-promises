@@ -37,14 +37,14 @@ DELETE /_admin/services/{name}   해제
 GET    /_admin/services          목록
 ```
 
-- Worker 서비스는 gateway와 **다른 zone**의 내부 호스트명으로 연결합니다.
-  예: `bridge-internal.atlkr.com`에 Workers route를 걸고, 레지스트리에 그 https 주소를 등록합니다.
+- Worker 서비스는 **Service Binding**으로 연결합니다.
   - 같은 계정의 workers.dev 주소로 Worker끼리 fetch하면 Cloudflare가 막습니다 (error 1042).
   - gateway와 같은 zone(allenlim.net)의 호스트명으로 fetch하면 Workers route를 타지 않고
     origin으로 가서 실패합니다 (실측 522).
-  - 다른 zone의 호스트명은 정상적으로 route를 타므로, **새 서비스 추가도 gateway 배포 없이**
-    레지스트리 등록만으로 됩니다.
-- 외부 서비스도 같은 방식으로 https upstream URL로 등록합니다.
+  - 다른 zone의 호스트명은 정상적으로 route를 타서 완전 동적 등록이 가능하지만,
+    zone을 하나 더 쓰는 것보다 **새 서비스 추가 시 gateway를 한 번 재배포**하는 쪽을 표준으로 정했습니다.
+  - 이미 등록된 서비스의 재배포·등록 정보 수정은 gateway 배포 없이 됩니다.
+- 외부 서비스는 https upstream URL로 등록합니다.
 
 ## gateway가 보장하는 것
 
